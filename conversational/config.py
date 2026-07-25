@@ -3,33 +3,41 @@
 import os
 import logging
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import BaseModel, Field
+from pydantic import AliasChoices, Field
 
 
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
-
-class AgentModel(BaseModel):
-    """Agent model settings."""
-
-    name: str = Field(default="insightly_agent")
-    model: str = Field(default="gemini-2.0-flash-001")
+ENV_FILE_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "../.env"
+)
 
 
-class Config(BaseSettings):
-    """Configuration settings for the customer service agent."""
+class BaseConfig(BaseSettings):
+    """Shared settings base that loads values from the project .env file."""
 
     model_config = SettingsConfigDict(
-        env_file=os.path.join(
-            os.path.dirname(os.path.abspath(__file__)), "../.env"
-        ),
-        env_prefix="GOOGLE_",
+        env_file=ENV_FILE_PATH,
         case_sensitive=True,
+        extra="ignore",
     )
-    agent_settings: AgentModel = Field(default=AgentModel())
+
+
+class Config(BaseConfig):
+    """Application settings loaded from the shared .env file."""
+
     app_name: str = "conversational"
-    CLOUD_PROJECT: str = Field(default="my_project")
-    CLOUD_LOCATION: str = Field(default="us-central1")
-    GENAI_USE_VERTEXAI: str = Field(default="1")
-    API_KEY: str | None = Field(default=None)
+    MODEL_NAME: str = Field(default="gemini-flash-latest")
+    API_KEY: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("GOOGLE_API_KEY", "API_KEY"),
+    )
+    DB_HOST: str = Field(default="localhost")
+    DB_PORT: int = Field(default=3306)
+    DB_USER: str = Field(default="root")
+    DB_PASSWORD: str = Field(default="")
+    DB_NAME: str = Field(default="test_db")
+
+
+config = Config()

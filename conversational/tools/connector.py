@@ -1,31 +1,34 @@
 import mysql.connector
 
-# Create a connection
-connection = mysql.connector.connect(
-    host="localhost",        # or 127.0.0.1
-    port=3306,               # default MySQL port
-    user="root",    # replace with your MySQL username
-    password="Happiness@29",# replace with your MySQL password
-    database="test_db"  # replace with your database name
-)
+from conversational.config import config
 
-cursor = connection.cursor()
+
+def get_connection():
+    """Create a MySQL connection using values from the environment file."""
+    return mysql.connector.connect(
+        host=config.DB_HOST,
+        port=config.DB_PORT,
+        user=config.DB_USER,
+        password=config.DB_PASSWORD,
+        database=config.DB_NAME,
+    )
+
 
 def executeQuery(query: str):
-   """
-   Executes the SQL Query and return the response.
+    """
+    Executes the SQL query and returns the response.
 
     Args:
         query: this is a MySQL query
         Example: SELECT * FROM test_db.charts
     Returns:
-       A row or List or Rows. 
+        A row or list of rows.
     """
-   
-   cursor.execute(query)
-   results = cursor.fetchall()
-   for row in results:
-        print(row)
-   return results
+    connection = get_connection()
+    cursor = connection.cursor()
+    cursor.execute(query)
+    results = cursor.fetchall()
+    cursor.close()
+    return results
 
 

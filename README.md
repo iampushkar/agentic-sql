@@ -10,6 +10,22 @@ A conversational AI agent built using **Google Agent Development Kit (ADK)**. Th
 - **Python 3.9+**: Required for running the application.
 - **Google ADK**: Install the Google Agent Development Kit. [Installation Guide](https://developers.google.com/agent-development-kit)
 
+## Setup
+
+1. Create and activate a virtual environment:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+2. Install the required Python packages:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Start the app:
+   ```bash
+   adk web
+   ```
+
 ---
 
 ## Sample MySQL Data:
