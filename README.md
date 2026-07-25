@@ -21,7 +21,12 @@ A conversational AI agent built using **Google Agent Development Kit (ADK)**. Th
    ```bash
    pip install -r requirements.txt
    ```
-3. Start the app:
+3. Create your local environment file from the sample template:
+   ```bash
+   cp .env.example .env
+   ```
+   Update [.env](.env) with your own values before running the app.
+4. Start the app:
    ```bash
    adk web
    ```
